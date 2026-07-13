@@ -1,0 +1,154 @@
+Here is a **clear, simple guide** to the **ways, terms, and rules** used when writing a script (film/TV screenplay). I’ll keep it beginner-friendly but industry-accurate.
+
+---
+
+# 🎬 **1. What a Script Looks Like (Basic Structure)**
+
+![Image](https://images.squarespace-cdn.com/content/v1/61e8a17cae68793e9fa20bb5/19653d8b-3084-4165-b3b9-0a56689725e3/unnamed%2B%2853%29.png?utm_source=chatgpt.com)
+
+![Image](https://s.studiobinder.com/wp-content/uploads/2019/07/Formatting-a-Screenplay-Screenplay-Format-Sluglines-StudioBinder-Screenwriting-Software.png?utm_source=chatgpt.com)
+
+![Image](https://s.studiobinder.com/wp-content/uploads/2022/12/How-to-Format-Dialogue-in-a-Script-Dialogue-Formatting-Example-StudioBinder-Screenwriting-Software.png?utm_source=chatgpt.com)
+
+A screenplay is written in a very specific layout. A typical script page includes:
+
+* **Scene Heading** (INT./EXT. + LOCATION + TIME OF DAY)
+* **Action lines** (describe what we SEE, not what characters think)
+* **Character name** (centered)
+* **Dialogue** (under the name)
+* **Parenthetical** (optional small notes under the name)
+* **Transitions** (optional)
+
+---
+
+# 🎭 **2. Essential Script Terms**
+
+### **Scene Heading / Slug Line**
+
+Example:
+**INT. KITCHEN – NIGHT**
+Meaning: inside kitchen at night.
+
+### **Action**
+
+Describes what happens visually. Present tense only:
+*She opens the door and steps inside.*
+
+### **Character Name**
+
+Centered, uppercase:
+**SARAH**
+
+### **Dialogue**
+
+What the character says.
+
+### **Parenthetical**
+
+Small direction under the name to clarify tone:
+*(whispers)*
+
+### **Transition**
+
+Used rarely. Examples: **CUT TO:** / **FADE OUT.**
+
+### **Beat**
+
+A brief pause in dialogue or action.
+*He hesitates, a beat, then answers.*
+
+---
+
+# 📏 **3. Formatting Rules (Industry Standard)**
+
+![Image](https://s.studiobinder.com/wp-content/uploads/2019/07/Formatting-a-Screenplay-Screenplay-Format-Sluglines-StudioBinder-Screenwriting-Software.png?utm_source=chatgpt.com)
+
+![Image](https://nicemedia.co.uk/wp-content/uploads/2014/04/script-crop.png?utm_source=chatgpt.com)
+
+![Image](https://i.ytimg.com/vi/1sZAs7xh2UE/sddefault.jpg?utm_source=chatgpt.com)
+
+### **The essential rules:**
+
+* **Font:** Courier 12-point
+* **1 page ≈ 1 minute** of screen time
+* **Margins:** Standardized so the script is easy to read
+* **No camera directions** unless you absolutely need them (e.g., CUT TO, CLOSE UP)
+* **Capitalise important sounds or key actions** once:
+
+  * *The DOOR SLAMS.*
+* **Write in present tense**
+* **Keep paragraphs short** (1–4 lines)
+
+---
+
+# 🧠 **4. Writing Rules (Story & Style)**
+
+### **Show, don’t tell**
+
+Write only what the audience can *see* and *hear*.
+❌ *She feels depressed.*
+✔️ *She sits alone in the dark, staring at the floor.*
+
+### **Keep action lines brief**
+
+Long blocks of text are frowned upon.
+
+### **Avoid describing things the audience can’t see**
+
+❌ *He remembers when he was a child.*
+✔️ *A flash of young TOM running through sprinklers.*
+
+### **Dialogue should feel natural**
+
+People don’t speak in perfect sentences.
+
+### **Every scene must have a purpose**
+
+Either moves the plot, reveals character, or adds conflict.
+
+---
+
+# 🧱 **5. Script Structure (for Movies)**
+
+### Most films follow a 3-Act Structure:
+
+* **Act 1: Setup (1–25 pages)**
+  Characters, world, main problem introduced.
+* **Act 2: Conflict (25–75 pages)**
+  Obstacles, rising tension, midpoint shift.
+* **Act 3: Resolution (75–110 pages)**
+  Final battle, solution, ending.
+
+TV scripts use similar structure but shorter acts for ad breaks.
+
+---
+
+# ✍️ **6. Example of a Mini Script (Correct Format)**
+
+**INT. BEDROOM – MORNING**
+
+*Sunlight spills across the messy floor. A phone BUZZES nonstop.*
+
+**EMMA**
+(half-asleep)
+Ugh… not today.
+
+She rolls over and pulls the blanket over her head.
+
+**CUT TO:**
+
+**EXT. STREET – MORNING**
+
+A bus roars past.
+
+---
+
+# 🎯 If you want, I can do even more:
+
+I can create:
+✅ A **full script template**
+✅ A **starter short-film script**
+✅ A **custom format guide**
+✅ Help you write **your first scene** based on your idea
+
+Just tell me what you want next!

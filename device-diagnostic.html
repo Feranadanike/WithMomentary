@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Scroll Diagnostic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 200vh; /* Make it definitely scrollable */
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 9999;
+            max-width: 200px;
+        }
+        
+        .test-item {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="status" id="status">
+        📱 Device Diagnostic<br>
+        Loading...
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h1>📱 Device Scroll Diagnostic</h1>
+            <p>This page will help us understand why scrolling isn't working on your device.</p>
+        </div>
+        
+        <div class="card">
+            <h2>🔍 Device Information</h2>
+            <div id="deviceInfo">Loading...</div>
+        </div>
+        
+        <div class="card">
+            <h2>📏 Scroll Measurements</h2>
+            <div id="scrollInfo">Loading...</div>
+        </div>
+        
+        <div class="card">
+            <h2>🧪 Touch Test</h2>
+            <p>Try swiping up and down on this page. The status indicator should change color when you scroll.</p>
+            <div id="touchInfo">Waiting for touch events...</div>
+        </div>
+        
+        <!-- Test content to make it scrollable -->
+        <div class="test-item">Test Item 1 - Scroll Test</div>
+        <div class="test-item">Test Item 2 - Device Test</div>
+        <div class="test-item">Test Item 3 - Touch Test</div>
+        <div class="test-item">Test Item 4 - Browser Test</div>
+        <div class="test-item">Test Item 5 - Mobile Test</div>
+        <div class="test-item">Test Item 6 - Scroll Test</div>
+        <div class="test-item">Test Item 7 - Device Test</div>
+        <div class="test-item">Test Item 8 - Touch Test</div>
+        <div class="test-item">Test Item 9 - Browser Test</div>
+        <div class="test-item">Test Item 10 - Mobile Test</div>
+    </div>
+
+    <script>
+        // Device detection
+        const userAgent = navigator.userAgent;
+        const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+        const isAndroid = /Android/.test(userAgent);
+        const isSafari = /Safari/.test(userAgent) && !/Chrome/.test(userAgent);
+        const isChrome = /Chrome/.test(userAgent);
+        const isFirefox = /Firefox/.test(userAgent);
+        
+        // Update device info
+        document.getElementById('deviceInfo').innerHTML = `
+            <p><strong>User Agent:</strong><br>${userAgent}</p>
+            <p><strong>Platform:</strong> ${navigator.platform}</p>
+            <p><strong>iOS:</strong> ${isIOS ? '✅ Yes' : '❌ No'}</p>
+            <p><strong>Android:</strong> ${isAndroid ? '✅ Yes' : '❌ No'}</p>
+            <p><strong>Safari:</strong> ${isSafari ? '✅ Yes' : '❌ No'}</p>
+            <p><strong>Chrome:</strong> ${isChrome ? '✅ Yes' : '❌ No'}</p>
+            <p><strong>Firefox:</strong> ${isFirefox ? '✅ Yes' : '❌ No'}</p>
+        `;
+        
+        // Update scroll info
+        function updateScrollInfo() {
+            const bodyHeight = document.body.scrollHeight;
+            const windowHeight = window.innerHeight;
+            const scrollTop = window.pageYOffset;
+            const isScrollable = bodyHeight > windowHeight;
+            
+            document.getElementById('scrollInfo').innerHTML = `
+                <p><strong>Body Height:</strong> ${bodyHeight}px</p>
+                <p><strong>Window Height:</strong> ${windowHeight}px</p>
+                <p><strong>Current Scroll:</strong> ${scrollTop}px</p>
+                <p><strong>Scrollable:</strong> ${isScrollable ? '✅ Yes' : '❌ No'}</p>
+                <p><strong>Scroll Ratio:</strong> ${(bodyHeight / windowHeight).toFixed(2)}x</p>
+            `;
+        }
+        
+        // Touch event tracking
+        let touchStartY = 0;
+        let touchEndY = 0;
+        let touchCount = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+            touchCount++;
+            document.getElementById('touchInfo').innerHTML = `
+                <p>👆 Touch Start: Y=${touchStartY}px</p>
+                <p>Touch Count: ${touchCount}</p>
+            `;
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', (e) => {
+            const currentY = e.touches[0].clientY;
+            const deltaY = touchStartY - currentY;
+            document.getElementById('touchInfo').innerHTML = `
+                <p>👆 Touch Move: Y=${currentY}px (Δ${deltaY}px)</p>
+                <p>Touch Count: ${touchCount}</p>
+            `;
+        }, { passive: true });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].clientY;
+            const deltaY = touchStartY - touchEndY;
+            document.getElementById('touchInfo').innerHTML = `
+                <p>👆 Touch End: Y=${touchEndY}px (Δ${deltaY}px)</p>
+                <p>Touch Count: ${touchCount}</p>
+                <p>${Math.abs(deltaY) > 10 ? '✅ Significant movement detected!' : '❌ No significant movement'}</p>
+            `;
+        }, { passive: true });
+        
+        // Update status indicator
+        function updateStatus() {
+            const scrollTop = window.pageYOffset;
+            const bodyHeight = document.body.scrollHeight;
+            const windowHeight = window.innerHeight;
+            const scrollPercent = Math.round((scrollTop / (bodyHeight - windowHeight)) * 100);
+            
+            document.getElementById('status').innerHTML = `
+                📱 Device Diagnostic<br>
+                Scroll: ${scrollPercent}%<br>
+                ${isIOS ? '🍎 iOS' : isAndroid ? '🤖 Android' : '💻 Other'}<br>
+                ${isSafari ? 'Safari' : isChrome ? 'Chrome' : isFirefox ? 'Firefox' : 'Other'}
+            `;
+            
+            if (scrollTop > 0) {
+                document.getElementById('status').style.background = 'rgba(0, 150, 0, 0.8)';
+            } else {
+                document.getElementById('status').style.background = 'rgba(0, 0, 0, 0.8)';
+            }
+        }
+        
+        // Initial update
+        updateScrollInfo();
+        updateStatus();
+        
+        // Update on scroll
+        window.addEventListener('scroll', () => {
+            updateScrollInfo();
+            updateStatus();
+        });
+        
+        // Update every second
+        setInterval(updateScrollInfo, 1000);
+    </script>
+</body>
+</html>

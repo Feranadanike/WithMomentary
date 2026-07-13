@@ -1,0 +1,61 @@
+/**
+ * Themed atmospheric background.
+ * Gradient and glows are set via CSS variables from ThemeContext (colour theme + light/dark).
+ * No sparkles.
+ */
+
+/* Fallback when JS has not set variables yet (purple). ThemeContext sets these on :root. */
+:root {
+  --bg-gradient-base: linear-gradient(135deg, #510a77, #894aaa, #a986bb, #c9a0de, #f1d3ff, #eec9ff, #9d5cba);
+  --bg-glows: radial-gradient(ellipse 100% 70% at 88% 50%, rgba(244,236,247,0.7) 0%, rgba(224,187,228,0.25) 45%, transparent 70%), radial-gradient(ellipse 70% 50% at 75% 75%, rgba(255,230,250,0.4) 0%, transparent 55%), radial-gradient(ellipse 50% 50% at 30% 25%, rgba(142,68,173,0.2) 0%, transparent 55%), radial-gradient(ellipse 60% 40% at 15% 70%, rgba(81,45,168,0.15) 0%, transparent 55%);
+  --theme-accent: #f5c4b5;
+  --theme-accent-hover: #f8d0c4;
+  --theme-accent-text: #2d1b4e;
+  --theme-landing-overlay: linear-gradient(135deg, rgba(26,10,46,0.85) 0%, rgba(45,20,75,0.75) 40%, rgba(60,25,90,0.7) 70%, rgba(75,35,110,0.65) 100%);
+  --theme-onboarding-card: linear-gradient(135deg, rgba(120,80,160,0.95) 0%, rgba(160,100,180,0.9) 50%, rgba(140,80,160,0.95) 100%);
+}
+
+.app-background__base {
+  background-image: var(--bg-gradient-base);
+}
+
+.app-background__glows {
+  background-image: var(--bg-glows);
+}
+
+/* ---------------------------------------------------------------------------
+   Background layer: fixed, full viewport, behind content
+   --------------------------------------------------------------------------- */
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.app-background__base {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.app-background__glows {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 100% 100%, 100% 0, 0 100%;
+  mix-blend-mode: normal;
+}
+
+/* Smooth theme transition */
+.app-background__base,
+.app-background__glows {
+  transition: background-image 0.4s ease, background 0.4s ease;
+}

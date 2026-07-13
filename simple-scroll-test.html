@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Scroll Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            overscroll-behavior: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            min-height: 200vh; /* Make it definitely scrollable */
+            padding: 20px;
+        }
+        
+        .item {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="indicator">📱 Scroll Test</div>
+    
+    <div class="container">
+        <div class="item">
+            <h1>📱 Mobile Scroll Test</h1>
+            <p>This page should definitely scroll on your phone!</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 1</h2>
+            <p>Try swiping up and down to scroll through this content.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 2</h2>
+            <p>If you can see this, scrolling is working!</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 3</h2>
+            <p>Keep scrolling to test the full functionality.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 4</h2>
+            <p>This content is much taller than your screen.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 5</h2>
+            <p>You should be able to scroll smoothly on mobile.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 6</h2>
+            <p>Touch scrolling should feel natural and responsive.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 7</h2>
+            <p>No white page bounce should occur.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 8</h2>
+            <p>This is the final test item.</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 9</h2>
+            <p>If you can see this, mobile scrolling is working perfectly!</p>
+        </div>
+        
+        <div class="item">
+            <h2>Item 10</h2>
+            <p>Scroll back up to test the full range.</p>
+        </div>
+    </div>
+
+    <script>
+        // Update scroll indicator
+        const indicator = document.getElementById('indicator');
+        let lastScrollY = window.pageYOffset;
+        
+        function updateIndicator() {
+            const currentScrollY = window.pageYOffset;
+            const scrollPercent = Math.round((currentScrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+            
+            indicator.textContent = `📱 Scroll: ${scrollPercent}%`;
+            
+            if (currentScrollY !== lastScrollY) {
+                indicator.style.background = 'rgba(0, 150, 0, 0.8)';
+            } else {
+                indicator.style.background = 'rgba(0, 0, 0, 0.8)';
+            }
+            
+            lastScrollY = currentScrollY;
+            requestAnimationFrame(updateIndicator);
+        }
+        
+        updateIndicator();
+        
+        // Log touch events
+        document.addEventListener('touchstart', (e) => {
+            console.log('👆 Touch start');
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', (e) => {
+            console.log('👆 Touch move');
+        }, { passive: true });
+        
+        document.addEventListener('touchend', (e) => {
+            console.log('👆 Touch end');
+        }, { passive: true });
+    </script>
+</body>
+</html>

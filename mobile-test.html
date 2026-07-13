@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Scroll Test</title>
+    <style>
+        /* Mobile Touch Scrolling Fixes */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: hidden; /* Prevent body from scrolling */
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            margin: 0;
+            padding: 0;
+            position: fixed; /* Prevent overscroll bounce */
+            width: 100%;
+        }
+
+        #root {
+            height: 100vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            position: relative;
+        }
+        
+        /* Prevent overscroll bounce */
+        * {
+            overscroll-behavior: none;
+        }
+
+        /* iOS Safari fix for 100vh issue */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+            
+            #root {
+                min-height: -webkit-fill-available;
+            }
+        }
+
+        /* Test content */
+        .test-content {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 200vh; /* Make it scrollable */
+        }
+
+        .test-item {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="scroll-indicator" id="scrollIndicator">
+            📱 Scroll Test
+        </div>
+        
+        <div class="test-content">
+            <h1>📱 Mobile Scroll Test</h1>
+            <p>If you can see this and scroll up/down, mobile scrolling is working!</p>
+            
+            <div class="test-item">
+                <h2>Test Item 1</h2>
+                <p>Try scrolling up and down. You should be able to scroll smoothly on your phone.</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 2</h2>
+                <p>This is a test to see if touch scrolling works properly on mobile devices.</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 3</h2>
+                <p>If you can scroll to see this item, then mobile scrolling is working!</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 4</h2>
+                <p>Keep scrolling to test the full functionality.</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 5</h2>
+                <p>This should be at the bottom of the scrollable area.</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 6</h2>
+                <p>If you can see this, mobile scrolling is working perfectly!</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 7</h2>
+                <p>Scroll back up to test the full range.</p>
+            </div>
+            
+            <div class="test-item">
+                <h2>Test Item 8</h2>
+                <p>This is the final test item. Mobile scrolling should work smoothly!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update scroll indicator
+        let lastScrollY = window.pageYOffset;
+        const indicator = document.getElementById('scrollIndicator');
+        
+        function updateScrollIndicator() {
+            const currentScrollY = window.pageYOffset;
+            const scrollPercent = Math.round((currentScrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+            
+            indicator.textContent = `📱 Scroll: ${scrollPercent}%`;
+            
+            if (currentScrollY !== lastScrollY) {
+                indicator.style.background = 'rgba(0, 150, 0, 0.8)';
+            } else {
+                indicator.style.background = 'rgba(0, 0, 0, 0.8)';
+            }
+            
+            lastScrollY = currentScrollY;
+            requestAnimationFrame(updateScrollIndicator);
+        }
+        
+        updateScrollIndicator();
+        
+        // Add touch event logging
+        document.addEventListener('touchstart', (e) => {
+            console.log('👆 Touch start');
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', (e) => {
+            console.log('👆 Touch move');
+        }, { passive: true });
+        
+        document.addEventListener('touchend', (e) => {
+            console.log('👆 Touch end');
+        }, { passive: true });
+    </script>
+</body>
+</html>

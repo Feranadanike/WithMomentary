@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Friends System</title>
+</head>
+<body>
+    <h1>Friend System Debug</h1>
+    <button onclick="debugFriends()">Debug Friends System</button>
+    <button onclick="clearAllData()">Clear All Data</button>
+    <button onclick="setupTestData()">Setup Test Data</button>
+    <pre id="output"></pre>
+
+    <script>
+        function debugFriends() {
+            const output = document.getElementById('output');
+            let debug = '=== DEBUGGING FRIEND SYSTEM ===\n';
+            
+            debug += 'Local friends: ' + JSON.stringify(JSON.parse(localStorage.getItem('local_friends') || '{}'), null, 2) + '\n';
+            debug += 'Current user: ' + localStorage.getItem('user_id') + '\n';
+            debug += 'Notifications for current user: ' + JSON.stringify(JSON.parse(localStorage.getItem('notifications_' + localStorage.getItem('user_id')) || '[]'), null, 2) + '\n';
+            debug += 'All invite codes: ' + JSON.stringify(JSON.parse(localStorage.getItem('local_invite_codes') || '{}'), null, 2) + '\n';
+            debug += '=== END DEBUG ===\n';
+            
+            output.textContent = debug;
+            console.log(debug);
+        }
+
+        function clearAllData() {
+            localStorage.removeItem('local_friends');
+            localStorage.removeItem('local_invite_codes');
+            const userId = localStorage.getItem('user_id');
+            if (userId) {
+                localStorage.removeItem('notifications_' + userId);
+                localStorage.removeItem('invite_code_' + userId);
+            }
+            alert('All friend data cleared!');
+        }
+
+        function setupTestData() {
+            const user1 = 'ea2a4706-3a2e-4c12-8e41-63d04cc774a9';
+            const user2 = 'dd905ec7-106b-4a17-a453-5dec9142af30';
+            
+            // Set current user
+            localStorage.setItem('user_id', user1);
+            
+            // Setup friends
+            const friends = {};
+            friends[user1] = [user2];
+            friends[user2] = [user1];
+            localStorage.setItem('local_friends', JSON.stringify(friends));
+            
+            // Setup invite codes
+            const inviteCodes = {
+                'ABC12345': user1,
+                'XYZ67890': user2
+            };
+            localStorage.setItem('local_invite_codes', JSON.stringify(inviteCodes));
+            localStorage.setItem('invite_code_' + user1, 'ABC12345');
+            localStorage.setItem('invite_code_' + user2, 'XYZ67890');
+            
+            // Setup test notification
+            const notifications = [{
+                id: 'test_notif_1',
+                type: 'friend_request',
+                fromUserId: user2,
+                toUserId: user1,
+                message: 'Test User wants to be your friend',
+                timestamp: new Date().toISOString(),
+                read: false
+            }];
+            localStorage.setItem('notifications_' + user1, JSON.stringify(notifications));
+            
+            alert('Test data setup complete!');
+            debugFriends();
+        }
+
+        // Auto-run debug on load
+        window.onload = debugFriends;
+    </script>
+</body>
+</html>

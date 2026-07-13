@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Simple Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .item {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .test-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-indicator" id="indicator">Testing...</div>
+    
+    <div class="item">
+        <h1>📱 iPhone Simple Scroll Test</h1>
+        <p>This is a basic HTML page with no JavaScript or complex CSS.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 1</h2>
+        <p>Try scrolling up and down on your iPhone.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 2</h2>
+        <p>This should work without any issues.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 3</h2>
+        <p>Simple HTML scrolling should always work.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 4</h2>
+        <p>If this doesn't scroll, it's a device problem.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 5</h2>
+        <p>Keep scrolling to test the full range.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 6</h2>
+        <p>This content is taller than your screen.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 7</h2>
+        <p>Scroll should feel natural and smooth.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 8</h2>
+        <p>No JavaScript, no complex CSS, just basic HTML.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 9</h2>
+        <p>This should work on any device, including iPhone.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 10</h2>
+        <p>Final test - if this scrolls, the problem is in our app code.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 11</h2>
+        <p>If this doesn't scroll, it's an iPhone-specific issue.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 12</h2>
+        <p>Keep scrolling to see more content.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 13</h2>
+        <p>This is a very simple test page.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 14</h2>
+        <p>No React, no complex JavaScript, no fancy CSS.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 15</h2>
+        <p>Just basic HTML and CSS scrolling.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 16</h2>
+        <p>This should definitely work on iPhone.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 17</h2>
+        <p>If you can see this, scrolling is working!</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 18</h2>
+        <p>Scroll back up to test both directions.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 19</h2>
+        <p>This is the second-to-last test.</p>
+    </div>
+    
+    <div class="item">
+        <h2>Test 20</h2>
+        <p>Final test - if you can scroll to see this, the problem is in our app, not iPhone!</p>
+    </div>
+
+    <script>
+        // Simple scroll detection
+        let scrollCount = 0;
+        window.addEventListener('scroll', function() {
+            scrollCount++;
+            document.getElementById('indicator').textContent = `Scrolled: ${scrollCount} times`;
+        });
+    </script>
+</body>
+</html>
